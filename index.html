@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4338ca">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="RAX CIT/ATS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ระบบค้นหาข้อมูลติดต่อเจ้าหน้าที่บริษัทแร็กซ์ อินเตอร์ไดนอสติค จำกัด</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0f172a;font-family:'Sarabun','Noto Sans Thai',sans-serif;min-height:100vh}
+::-webkit-scrollbar{display:none}
+a{text-decoration:none;color:inherit}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+.header{background:linear-gradient(135deg,#4338ca,#7c3aed);padding:40px 16px 14px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.h-top{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.h-icon{width:40px;height:40px;background:rgba(255,255,255,.18);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.h-sub{color:rgba(255,255,255,.6);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.h-title{color:#fff;font-size:17px;font-weight:800;line-height:1.2}
+.h-count{margin-left:auto;color:rgba(255,255,255,.4);font-size:11px;white-space:nowrap;flex-shrink:0}
+.sbox{display:flex;align-items:center;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.15);border-radius:12px;padding:9px 12px;gap:7px}
+.sbox input{background:none;border:none;outline:none;color:#fff;font-size:14px;flex:1;font-family:inherit}
+.sbox input::placeholder{color:rgba(255,255,255,.35)}
+.clr{background:rgba(255,255,255,.2);border:none;border-radius:50%;width:20px;height:20px;color:#fff;cursor:pointer;font-size:10px;flex-shrink:0;display:none}
+.page{display:none;padding:8px 12px 88px}
+.page.on{display:block}
+.empty{text-align:center;color:rgba(255,255,255,.3);padding:40px 0;font-size:13px}
+.empty .ei{font-size:36px;margin-bottom:8px}
+.rcount{color:rgba(255,255,255,.3);font-size:11px;margin:4px 0 8px}
+.card{border-radius:13px;padding:11px 12px;margin-bottom:7px;cursor:pointer;border:1.5px solid rgba(255,255,255,.08);background:rgba(255,255,255,.045)}
+.card.op{border-color:var(--zc6);background:linear-gradient(135deg,var(--zc2),var(--zc1))}
+.ctop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cname{color:#fff;font-size:14px;font-weight:600;line-height:1.3;flex:1}
+.carr{color:rgba(255,255,255,.3);font-size:15px;flex-shrink:0;transition:transform .2s}
+.card.op .carr{transform:rotate(180deg)}
+.detail{margin-top:11px}
+.dv{height:1px;background:rgba(255,255,255,.08);margin-bottom:10px}
+.cbox{border-radius:10px;padding:10px 11px;margin-bottom:7px;border:1px solid}
+.cbox.ci{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.3)}
+.cbox.at{background:rgba(234,179,8,.13);border-color:rgba(234,179,8,.28);margin-bottom:0}
+.clbl{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.cdot{width:5px;height:5px;border-radius:50%}
+.ci .cdot{background:#60a5fa}
+.at .cdot{background:#fbbf24}
+.ctag{font-size:9px;font-weight:800;letter-spacing:1.5px}
+.ci .ctag{color:#60a5fa}
+.at .ctag{color:#fbbf24}
+.cnam{color:#fff;font-size:13px;font-weight:700;margin-bottom:6px}
+.cbtns{display:flex;gap:5px}
+.tbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:8px;padding:7px 8px;color:#fff;font-size:12px;font-weight:600;border:1px solid}
+.ci .tbtn{background:rgba(59,130,246,.28);border-color:rgba(59,130,246,.4)}
+.at .tbtn{background:rgba(234,179,8,.22);border-color:rgba(234,179,8,.38)}
+.lbadge{display:flex;align-items:center;gap:4px;border-radius:8px;padding:7px 10px;font-size:11px;border:1px solid;white-space:nowrap}
+.ci .lbadge{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25);color:#93c5fd}
+.at .lbadge{background:rgba(234,179,8,.09);border-color:rgba(234,179,8,.25);color:#fde68a}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(15,23,42,.95);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom)}
+.nbtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0 8px;border:none;background:none;color:rgba(255,255,255,.4);cursor:pointer;font-family:inherit;font-size:10px;gap:3px}
+.nbtn.on{color:#818cf8}
+.nicon{font-size:20px}
+.swrap{padding:14px 12px 88px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stitle{color:#fff;font-size:16px;font-weight:800}
+.addbtn{background:linear-gradient(135deg,#4f46e5,#7c3aed);border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:700;padding:8px 13px;cursor:pointer;font-family:inherit}
+.ssbox{display:flex;align-items:center;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 12px;gap:7px;margin-bottom:11px}
+.ssbox input{background:none;border:none;outline:none;color:#fff;font-size:13px;flex:1;font-family:inherit}
+.ssbox input::placeholder{color:rgba(255,255,255,.3)}
+.sc{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 12px;margin-bottom:7px;display:flex;align-items:center;gap:9px}
+.sci{flex:1;min-width:0}
+.scn{color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scs{color:rgba(255,255,255,.4);font-size:11px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scb{display:flex;gap:5px;flex-shrink:0}
+.ebtn{background:rgba(99,102,241,.2);border:1px solid rgba(99,102,241,.4);border-radius:7px;color:#a5b4fc;font-size:12px;padding:6px 9px;cursor:pointer;font-family:inherit}
+.dbtn{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:7px;color:#fca5a5;font-size:12px;padding:6px 9px;cursor:pointer;font-family:inherit}
+.lbar{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:10px 13px;margin-bottom:13px}
+.linfo{color:rgba(255,255,255,.5);font-size:12px}
+.linfo strong{color:#a5b4fc}
+.lobtn{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:7px;color:#fca5a5;font-size:12px;font-weight:700;padding:6px 11px;cursor:pointer;font-family:inherit}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:500;align-items:flex-end;justify-content:center}
+.overlay.on{display:flex}
+.modal{background:#1e1b4b;border-radius:18px 18px 0 0;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;padding:18px 16px 36px}
+.mhandle{width:38px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin:0 auto 16px}
+.mtitle{color:#fff;font-size:15px;font-weight:800;margin-bottom:14px}
+.flbl{color:rgba(255,255,255,.55);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;display:block}
+.finp{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);border-radius:9px;padding:10px 12px;color:#fff;font-size:14px;font-family:inherit;margin-bottom:11px;outline:none}
+.finp:focus{border-color:rgba(99,102,241,.6)}
+.finp::placeholder{color:rgba(255,255,255,.25)}
+.fsec{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:12px 12px 1px;margin-bottom:11px}
+.fsec-t{color:rgba(255,255,255,.45);font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:11px;display:flex;align-items:center;gap:5px}
+.frow{display:flex;gap:7px}
+.mbtns{display:flex;gap:7px;margin-top:4px}
+.bcnl{flex:1;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;color:rgba(255,255,255,.7);font-size:14px;font-weight:700;padding:12px;cursor:pointer;font-family:inherit}
+.bsave{flex:2;background:linear-gradient(135deg,#4f46e5,#7c3aed);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:800;padding:12px;cursor:pointer;font-family:inherit}
+.lovl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:600;align-items:center;justify-content:center;padding:20px}
+.lovl.on{display:flex}
+.lbox{background:#1e1b4b;border:1px solid rgba(255,255,255,.1);border-radius:18px;width:100%;max-width:340px;padding:26px 20px}
+.lico{font-size:34px;text-align:center;margin-bottom:7px}
+.lt{color:#fff;font-size:17px;font-weight:800;text-align:center;margin-bottom:3px}
+.ls{color:rgba(255,255,255,.4);font-size:12px;text-align:center;margin-bottom:20px}
+.linp{width:100%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 13px;color:#fff;font-size:15px;font-family:inherit;margin-bottom:11px;outline:none}
+.linp:focus{border-color:rgba(99,102,241,.7)}
+.linp::placeholder{color:rgba(255,255,255,.3)}
+.lerr{color:#f87171;font-size:12px;text-align:center;margin-bottom:9px;min-height:16px}
+.blogin{width:100%;background:linear-gradient(135deg,#4f46e5,#7c3aed);border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:800;padding:13px;cursor:pointer;font-family:inherit}
+.blcnl{width:100%;background:none;border:none;color:rgba(255,255,255,.35);font-size:13px;padding:9px;cursor:pointer;font-family:inherit;margin-top:5px}
+.covl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:700;align-items:center;justify-content:center;padding:20px}
+.covl.on{display:flex}
+.cbox2{background:#1e1b4b;border:1px solid rgba(239,68,68,.2);border-radius:16px;width:100%;max-width:320px;padding:22px 18px;text-align:center}
+.cico{font-size:32px;margin-bottom:7px}
+.ct2{color:#fff;font-size:15px;font-weight:800;margin-bottom:5px}
+.cn3{color:rgba(255,255,255,.45);font-size:12px;margin-bottom:18px;line-height:1.4}
+.cbtns2{display:flex;gap:7px}
+.bcc{flex:1;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);border-radius:9px;color:rgba(255,255,255,.7);font-size:13px;font-weight:700;padding:11px;cursor:pointer;font-family:inherit}
+.bcd{flex:1;background:linear-gradient(135deg,#dc2626,#b91c1c);border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:800;padding:11px;cursor:pointer;font-family:inherit}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-70px);background:#22c55e;color:#fff;font-size:13px;font-weight:700;padding:9px 18px;border-radius:28px;z-index:999;transition:transform .3s;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.4);pointer-events:none}
+.toast.err{background:#ef4444}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.sempty{text-align:center;color:rgba(255,255,255,.3);padding:28px 0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">
+  <div class="h-top">
+    <div class="h-icon">🏥</div>
+    <div style="flex:1;min-width:0">
+      <div class="h-sub">บริษัทแร็กซ์ อินเตอร์ไดนอสติค จำกัด</div>
+      <div class="h-title">ระบบค้นหาข้อมูลติดต่อเจ้าหน้าที่</div>
+    </div>
+    <div class="h-count" id="hcount"></div>
+  </div>
+  <div class="sbox" id="sboxWrap">
+    <span style="font-size:15px;opacity:.5">🔍</span>
+    <input type="text" id="sinput" placeholder="ค้นหาชื่อสถานพยาบาล / จังหวัด..." autocomplete="off" spellcheck="false">
+    <button class="clr" id="clrbtn" onclick="clrSearch()">✕</button>
+  </div>
+</div>
+
+<div class="page on" id="pSearch">
+  <div id="content"></div>
+</div>
+
+<div class="page" id="pSettings">
+  <div class="swrap">
+    <div class="lbar">
+      <div class="linfo">เข้าสู่ระบบในฐานะ <strong>Admin</strong></div>
+      <button class="lobtn" onclick="doLogout()">ออกจากระบบ</button>
+    </div>
+    <div class="shead">
+      <div class="stitle">จัดการข้อมูล (<span id="scnt">0</span>)</div>
+      <button class="addbtn" onclick="openForm(null)">＋ เพิ่ม</button>
+    </div>
+    <div class="ssbox">
+      <span style="font-size:14px;opacity:.45">🔍</span>
+      <input type="text" id="ssInput" placeholder="ค้นหา..." oninput="renderSettings()">
+    </div>
+    <div id="slist"></div>
+  </div>
+</div>
+
+<div class="bnav">
+  <button class="nbtn on" id="nb1" onclick="goPage('search')"><span class="nicon">🔍</span>ค้นหา</button>
+  <button class="nbtn" id="nb2" onclick="handleSettings()"><span class="nicon">⚙️</span>ตั้งค่า</button>
+</div>
+</div>
+
+<div class="lovl" id="loginOvl">
+  <div class="lbox">
+    <div class="lico">🔐</div>
+    <div class="lt">เข้าสู่ระบบ Admin</div>
+    <div class="ls">กรุณาใส่รหัสผ่านเพื่อเข้าใช้งาน</div>
+    <input class="linp" type="password" id="lpass" placeholder="รหัสผ่าน" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="lerr" id="lerr"></div>
+    <button class="blogin" onclick="doLogin()">เข้าสู่ระบบ</button>
+    <button class="blcnl" onclick="closeLogin()">ยกเลิก</button>
+  </div>
+</div>
+
+<div class="overlay" id="formOvl">
+  <div class="modal">
+    <div class="mhandle"></div>
+    <div class="mtitle" id="ftitle">เพิ่มรายการใหม่</div>
+    <input type="hidden" id="fidx">
+    <label class="flbl">ชื่อโรงพยาบาล / สถานพยาบาล *</label>
+    <input class="finp" type="text" id="fn" placeholder="ชื่อสถานพยาบาล">
+    <label class="flbl">เขต / จังหวัด</label>
+    <input class="finp" type="text" id="fz" placeholder="เช่น เชียงใหม่, กรุงเทพมหานคร">
+    <div class="fsec">
+      <div class="fsec-t"><span style="color:#60a5fa">●</span> ข้อมูล CIT</div>
+      <label class="flbl">ชื่อ CIT</label>
+      <input class="finp" type="text" id="fcn" placeholder="ชื่อ">
+      <div class="frow">
+        <div style="flex:1"><label class="flbl">เบอร์โทร</label><input class="finp" type="tel" id="fct" placeholder="0X-XXXX-XXXX"></div>
+        <div style="flex:1"><label class="flbl">Line ID</label><input class="finp" type="text" id="fcl" placeholder="Line"></div>
+      </div>
+    </div>
+    <div class="fsec">
+      <div class="fsec-t"><span style="color:#fbbf24">●</span> ข้อมูล ATS</div>
+      <label class="flbl">ชื่อ ATS</label>
+      <input class="finp" type="text" id="fan" placeholder="ชื่อ">
+      <div class="frow">
+        <div style="flex:1"><label class="flbl">เบอร์โทร</label><input class="finp" type="tel" id="fat" placeholder="0X-XXXX-XXXX"></div>
+        <div style="flex:1"><label class="flbl">Line ID</label><input class="finp" type="text" id="fal" placeholder="Line"></div>
+      </div>
+    </div>
+    <div class="mbtns">
+      <button class="bcnl" onclick="closeForm()">ยกเลิก</button>
+      <button class="bsave" onclick="saveForm()">💾 บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="covl" id="confOvl">
+  <div class="cbox2">
+    <div class="cico">🗑️</div>
+    <div class="ct2">ยืนยันการลบ</div>
+    <div class="cn3" id="cname"></div>
+    <div class="cbtns2">
+      <button class="bcc" onclick="closeConf()">ยกเลิก</button>
+      <button class="bcd" onclick="doDel()">ลบเลย</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var PASS="rax2024";
+var CIT=[["พัชรพล","06-1026-0117","DEW"],["ณัฐชวัศ","08-4360-8475","Kung@rax"],["จตุรพร","09-0880-5528","CHATURAPHON"],["ศศิธร","08-4360-8482","SASITORN"],["สโรชิน","09-0880-5501","Bua.s"],["วนนธร","06-1026-0121","Vanontorn"],["วิรวรรณ","09-4692-7446","Pakkard"],["แก้วตา","09-0880-5508","KAEWTA.P"],["ณัฐชวัค","08-4360-8475","Kung@rax"],["ปวีณา","09-0880-5514","weena☆☆☆"],["","",""]];
+var ATS=[["จิรศักดิ์","08-4360-8498","จิรศักดิ์"],["เจนดนัย","09-0880-5540","Arm"],["ชิษณุพงศ์","08-4360-8470","Game"],["ธนาเดช","08-4360-8491","Ch!T📸36"],["ธนาวุฒิ","08-4360-8467","(ธนาวุฒิ)bom"],["นที","09-0880-5510","greenteaz.exe"],["วิภู","09-0880-5513","VV!p|-|u"],["ศักดิ์ชัย","06-3494-7697","Patter.RAX"],["ศุภฤกษ์","09-0880-5535","Nice"],["สุภชัย","06-3494-7460","Golf"],["อานนท์","09-0880-5509","TeE,"]];
+var ROWS=[["โรงพยาบาลมหาราชนครเชียงใหม่","เชียงใหม่",0,0],["โรงพยาบาลเชียงรายประชานุเคราะห์","เชียงราย",0,0],["คลีนิก NK เชียงราย","เชียงราย",0,0],["โรงพยาบาลพุทธชินราช","พิษณุโลก",0,0],["โรงพยาบาลเกษมราษฎร์ ศรีบุรินทร์","เชียงราย",0,0],["โรงพยาบาลแม่สอด","ตาก",0,0],["ศูนย์เวชศาสตร์ ผู้สูงอายุ เชียงใหม่","เชียงใหม่",0,0],["โรงพยาบาลน่าน","น่าน",0,0],["โรงพยาบาลจอมทอง","เชียงใหม่",0,0],["โรงพยาบาลศูนย์ลำปาง","ลำปาง",0,0],["คลินิคเซ็นทรัลแลป ลำปาง","ลำปาง",0,0],["โรงพยาบาลพะเยา","พะเยา",0,0],["โรงพยาบาลสมเด็จพระเจ้าตากสินมหาราช","ตาก",0,0],["คณะแพทย์ มหาวิทยาลัยเชียงใหม่","เชียงใหม่",0,0],["โรงพยาบาลสมเด็จพระยุพราชปัว","น่าน",0,0],["โรงพยาบาลเกษมราษฎร์ แม่สาย","เชียงราย",0,0],["โรงพยาบาลเชียงคำ","พะเยา",0,0],["โรงพยาบาลสันทราย","เชียงใหม่่",0,0],["โรงพยาบาลวัฒนแพทย์ ตรัง","ตรัง",1,1],["โรงพยาบาลลำทับ (รอยกเลิกการใช้งาน)","กระบี่",1,1],["โรงพยาบาลวังวิเศษ","ตรัง",1,1],["โรงพยาบาลทุ่งสง","นครศรีธรรมราช",1,1],["โรงพยาบาลห้วยยอด","ตรัง",1,1],["มหาลัยวลัยลักษณ์","นครศรีธรรมราช",1,1],["ศูนย์บริการเทคนิคการแพทย์ ม.สงขลานครินทร์","สงขลา",1,1],["โรงพยาบาลหาดใหญ่","สงขลา",1,1],["คณะเทคนิคการแพทย์ มหาวิทยาลัยสงขลานคริทร์ วิทยาเขตภูเก็ต ( miniLISAG-Covid19 ) (New)","ภูเก็ต",1,1],["โรงพยาบาลค่ายวชิราวุธ","นครศรีธรรมราช",1,1],["อันดา คลินิกเทคนิคการแพทย์ ( miniLISAG-Covid19 )","ภูเก็ต",1,1],["โรงพยาบาลหัวไทร","นครศรีธรรมราช",1,1],["โรงพยาบาลย่านตาขาว","ตรัง",1,1],["โรงพยาบาลกระบี่","กระบี่",1,1],["โรงพยาบาลตรัง","ตรัง",1,1],["โรงพยาบาลยะลา","ยะลา",1,1],["โรงพยาบาลนราธิวาส","นราธิวาส",1,1],["Vesaphong LAB","ลาว",2,2],["ArYu International Hospital","Myanmar",2,2],["AGILENZ SDN BHD","Malaysia",2,2],["Calmette Hospital","Cambodia",2,2],["Straits Scientific (M) Sdn. Bhd.","Malaysia",2,2],["โรงพยาบาลเกษมราษฎร์ อินเตอร์เนชันแนล เวียงจันทน์","ลาว",2,2],["RSU ROYAL PRIMA MEDAN","Indonesia",2,2],["AIC medical clinic","Indonesia",2,2],["ABBOTT LABORATORIES(M)SDN.BHD.","Malaysia",2,2],["โรงพยาบาลเวิลด์เมดิคอล","กรุงเทพมหานคร",3,3],["โรงพยาบาลจุฬาลงกรณ์","กรุงเทพมหานคร",4,3],["รพ.ธนบุรี บำรุงเมือง","กรุงเทพมหานคร",5,3],["โรงพยาบาลเมดพาร์ค (miniLISAG)","กรุงเทพมหานคร",4,3],["บริษัท เอ็น เฮลท์ พยาธิวิทยา จำกัด(miniLISAG)","กรุงเทพมหานคร",4,3],["สำนักงานพัฒนาวิทยาศาสตร์และเทคโนโลยีแห่งชาติ(สวทช.) สาขา รพ.เวิล์ดเมดิคอล","กรุงเทพมหานคร",3,3],["RSU Heathcare","กรุงเทพมหานคร",4,3],["ศูนย์จีโนมทางการแพทย์ รามาธิบดี (สาขาโรงเรียนเรวดี)","กรุงเทพมหานคร",4,3],["โรงพยาบาลตำรวจ","กรุงเทพมหานคร",5,3],["โรงพยาบาลธนบุรี 2 (ทวีวัฒนา)","กรุงเทพมหานคร",0,3],["โรงพยาบาลพหลพลพยุหเสนา","กาญจนบุรี",0,3],["โรงพยาบาลเกษมราษฎร์ ปทุมธานี","ปทุมธานี",5,3],["โรงพยาบาลพระนครศรีอยุธยา","พระนครศรีอยุธยา",3,3],["โรงพยาบาลการุญเวช อยุธยา","พระนครศรีอยุธยา",3,3],["โรงพยาบาลเอเชีย อินเตอร์เนชั่นแนล(บจก.พีพีเอ็ม เมดดิคอลและแล็บ)","พระนครศรีอยุธยา",3,3],["โรงพยาบาล บ้านแพ้ว (องค์การมหาชน)","สมุทรสาคร",6,3],["โรงพยาบาลไทรน้อย","นนทบุรี",0,3],["โรงพยาบาลบ้านแพ้ว 2","กรุงเทพมหานคร",7,3],["คณะแพทยศาสตร์ มหาวิทยาลัยมหาสารคาม","มหาสารคาม",7,4],["โรงพยาบาลอากาศอำนวย","สกลนคร",7,4],["โรงพยาบาลวานรนิวาส","สกลนคร",7,4],["โรงพยาบาลสว่างแดนดิน","สกลนคร",7,4],["โรงพยาบาลหนองบัวลำภู","หนองบัวลำภู",7,4],["โรงพยาบาลกาฬสินธุ์","กาฬสินธุ์",7,4],["โรงพยาบาลบึงกาฬ","บึงกาฬ",7,4],["โรงพยาบาลพังโคน","สกลนคร",7,4],["โรงพยาบาลอุดรธานี","อุดรธานี",7,4],["โรงพยาบาลกุมภวาปี","อุดรธานี",7,4],["โรงพยาบาลชุมแพ","ขอนแก่น",7,4],["โรงพยาบาลขอนแก่น","ขอนแก่น",7,4],["โรงพยาบาลมหาสารคาม","มหาสารคาม",7,4],["โรงพยาบาลบ้านไผ่","ขอนแก่น",7,4],["โรงพยาบาลสกลนคร","สกลนคร",7,4],["โรงพยาบาลน้ำพอง","ขอนแก่น",7,4],["โรงพยาบาลหนองสองห้อง","ขอนแก่น",7,4],["โรงพยาบาลนครพนม","นครพนม",7,4],["โรงพยาบาลเกษมราษฏร์ รามคำแหง","กรุงเทพมหานคร",4,5],["โรงพยาบาลลาดพร้าว","กรุงเทพมหานคร",4,5],["โรงพยาบาลอินทรารัตน์ ( miniLISAG-Covid19 )","กรุงเทพมหานคร",4,5],["โรงพยาบาลนวมินทร์ 1","กรุงเทพมหานคร",6,5],["โรงพยาบาลเกษมราษฎร์ ฉะเชิงเทรา","ฉะเชิงเทรา",6,5],["โรงพยาบาลตราด","ตราด",6,5],["โรงพยาบาลนครนายก","นครนายก",6,5],["โรงพยาบาลเซนต์เมรี่","นครราชสีมา",7,5],["โรงพยาบาลโนนสูง","นครราชสีมา",7,5],["ศูนย์อนามัยที่ 9","นครราชสีมา",7,5],["โรงพยาบาลมหาราชนครราชสีมา","นครราชสีมา",5,5],["โรงพยาบาลปากช่องนานา","นครราชสีมา",5,5],["โรงพยาบาลเกษมราษฎร์ ปราจีนบุรี","ปราจีนบุรี",6,5],["โรงพยาบาลเกษมราษฎร์ อรัญประเทศ","ปราจีนบุรี",6,5],["โรงพยาบาลแกลง","ระยอง",6,5],["โรงพยาบาลศูนย์สระบุรี","สระบุรี",3,5],["โรงพยาบาลเกษมราษฎร์ สระบุรี","สระบุรี",3,5],["ศูนย์สาธิตเวชศาสตร์ป้องกัน สคร.4","สระบุรี",3,5],["โรงพยาบาลเวชการุณย์รัศมิ์","กรุงเทพมหานคร",6,5],["โรงพยาบาลเกษมราษฎร์ บางแค","กรุงเทพมหานคร",6,6],["โรงพยาบาลวิชัยเวช อินเตอร์เนชั่นแนล หนองแขม(ร.พ.ศรีวิชัย 2) (กำลังยกเลิก)","กรุงเทพมหานคร",3,6],["โรงพยาบาลสมเด็จพระปิ่นเกล้า  ASP","กรุงเทพมหานคร",4,6],["โรงพยาบาลนครปฐม","นครปฐม",8,6],["โรงพยาบาลเกษมราษฏร์ อินเตอร์เนชั่นแนล","นนทบุรี",6,6],["โรงพยาบาลเกษมราษฎร์ รัตนาธิเบศร์","นนทบุรี",6,6],["โรงพยาบาลโพธาราม (miniLISAG)","ราชบุรี",1,6],["โรงพยาบาลอัมพวา","สมุทรสงคราม",7,6],["โรงพยาบาลมหาชัย 2","สมุทรสาคร",5,6],["โรงพยาบาลวิชัยเวชสมุทสาคร","สมุทรสาคร",0,6],["ศูนย์ผู้สูงอายุศิริราช สมุทรสาคร","สมุทรสาคร",4,6],["โรงพยาบาลบ้านนาสาร(miniLISAG)","สุราษฎร์ธานี",1,6],["โรงพยาบาลสวนสราญรมย์","สุราษฎร์ธานี",1,6],["โรงพยาบาลคีรีรัตน์นิคม","สุราษฎร์ธานี",1,6],["โรงพยาบาลท่าโรงช้าง","สุราษฎร์ธานี",1,6],["โรงพยาบาลปากน้ำหลังสวน","ชุมพร",1,6],["โรงพยาบาลเกาะสมุย","สุราษฎร์ธานี",1,6],["โรงพยาบาลสุราษฎร์ธานี","สุราษฎร์ธานี",1,6],["โรงพยาบาลมุกดาหาร","มุกดาหาร",5,7],["โรงพยาบาลอำนาจเจริญ","อำนาจเจริญ",5,7],["โรงพยาบาลสุรินทร์","สุรินทร์",5,7],["โรงพยาบาลลำปลายมาศ","บุรีรัมย์",5,7],["โรงพยาบาลอุบลรักษ์ ธนบุรี","อุบลราชธานี",5,7],["โรงพยาบาลรวมแพทย์(หมออนันต์)สุรินทร์","สุรินทร์",5,7],["โรงพยาบาลศรีสะเกษ","ศรีสะเกษ",5,7],["โรงพยาบาลบุรีรัมย์","บุรีรัมย์",5,7],["โรงพยาบาลมหาวิทยาลัยอุบลราชธานี","อุบลราชธานี",5,7],["โรงพยาบาลสรรพสิทธิประสงค์ (miniLISAG)","อุบลราชธานี",5,7],["โรงพยาบาลนางรอง","บุรีรัมย์",5,7],["โรงพยาบาล 50 พรรษา มหาวชิราลงกรณ์ ( miniLISAG-Covid19 )","อุบลราชธานี",5,7],["โรงพยาบาลยโสธร","ยโสธร",5,7],["โรงพยาบาลพิบูลมังสาหาร","อุบลราชธานี",5,7],["โรงพยาบาลมะเร็งอุบลราชธานี","อุบลราชธานี",5,7],["โรงพยาบาลจอมพระ","สุรินทร์",5,7],["โรงพยาบาลพนมไพร","ร้อยเอ็ด",5,7],["บริษัท ยูเวลเนสเซ็นเตอร์","อุบลราชธานี",5,7],["โรงพยาบาลสมเด็จพยุพราชเลิงนกทา","ยโสธร",5,7],["โรงพยาบาลกำแพงเพชร","กำแพงเพชร",0,8],["โรงพยาบาลชัยนาทนเรนทร","ชัยนาท",3,8],["โรงพยาบาลชัยภูมิ","ชัยภูมิ",0,8],["โรงพยาบาลค่ายจิระประวัติ","นครสวรรค์",3,8],["โรงพยาบาลสวรรคประชารักษ์","นครสวรรค์",3,8],["โรงพยาบาลปทุมธานี","ปทุมธานี",4,8],["โรงพยาบาลพิจิตร","พิจิตร",0,8],["โรงพยาบาลบ้านหมี่","ลพบุรี",3,8],["โรงพยาบาลอานันทมหิดล","ลพบุรี",3,8],["โรงพยาบาลโคกสำโรง","ลพบุรี",3,8],["โรงพยาบาลท่าวุ้ง","ลพบุรี",3,8],["โรงพยาบาลท่าหลวง","ลพบุรี",3,8],["โรงพยาบาลลำสนธิ","ลพบุรี",3,8],["โรงพยาบาลสระโบสถ์","ลพบุรี",3,8],["โรงพยาบาลหนองม่วง","ลพบุรี",3,8],["โรงพยาบาลสิงห์บุรี","สิงห์บุรี",3,8],["โรงพยาบาลอ่างทอง","อ่างทอง",3,8],["โรงพยาบาลธรรมศาสตร์","ปทุมธานี",4,8],["โรงพยาบาลกรุงไทย","นนทบุรี",6,8],["โรงพยาบาลพระนั่งเกล้า","นนทบุรี",4,9],["หน่วยแพทย์ ศูนย์รักษาความปลอดภัย กองบัญชาการกองทัพไทย (กองพทย์ 11)","กรุงเทพมหานคร",7,9],["โรงพยาบาลทหารผ่านศึก","กรุงเทพมหานคร",4,9],["โรงพยาบาลเกษมราษฏร์ ประชาชื่น","กรุงเทพมหานคร",6,9],["โรงพยาบาลบางโพ","กรุงเทพมหานคร",4,9],["สถานพยาบาล การไฟฟ้าส่วนภูมิภาค","กรุงเทพมหานคร",4,9],["สำนักงานแพทย์ทหาร","กรุงเทพมหานคร",4,9],["สถาบันวิจัยวิทยาศาสตร์การแพทย์ทหาร กองวิเคราะห์โรค","กรุงเทพมหานคร",4,9],["กองแพทย์ สำนักงานสนับสนุน หน่วยบัญชาการทหารพัฒนา","กรุงเทพมหานคร",4,9],["สถาบันชีววิทยาศาสตร์","กรุงเทพมหานคร",4,9],["โรงพยาบาลศิริราช (Drive Thru)","กรุงเทพมหานคร",4,9],["โรงพยาบาลศิริราช","กรุงเทพมหานคร",4,9],["โรงพยาบาลศิริราช (Icon Siam)","กรุงเทพมหานคร",4,9],["โรงพยาบาลสิริกิติ์","ชลบุรี",6,9],["โรงพยาบาลเอกชล2","ชลบุรี",6,9],["โรงพยาบาลเอกชล","ชลบุรี",6,9],["โรงพยาบาลชลบุรี","ชลบุรี",6,9],["กองแพทย์ สำนักงานสนับสนุน หน่วยบัญชาการทหารพัฒนา","กรุงเทพมหานคร",6,9],["โรงพยาบาลระยอง","ระยอง",6,9],["รามาจักรีนฤบดินทร์ (บางพลี)","สมุทรปราการ",6,9],["สถาบันบําราศนราดูร","นนทบุรี",4,9],["บริษัท พี ซี ที ลาบอราตอรี่ เซอร์วิส จำกัด (Replace) (PCTAG - LISAG Custromize)","กรุงเทพมหานคร",9,10],["รพ.เพชรบูรณ์","เพชรบูรณ์",10,8],["โรงพยาบาลเจริญกรุงประชารักษ์","กรุงเทพมหานคร",10,6]];
+function mkH(r){return{name:r[0],zone:r[1],cn:CIT[r[2]][0],ct:CIT[r[2]][1],cl:CIT[r[2]][2],an:ATS[r[3]][0],at:ATS[r[3]][1],al:ATS[r[3]][2]};}
+var DEF=ROWS.map(mkH);
+var db=[],selName=null,srchQ="",isAdmin=false,delIdx=null,toTmr=null;
+function loadDb(){try{var s=localStorage.getItem("rax_v3");db=s?JSON.parse(s):DEF.slice();}catch(e){db=DEF.slice();}}
+function saveDb(){try{localStorage.setItem("rax_v3",JSON.stringify(db));}catch(e){}}
+var ZC={"เชียงใหม่":"#3B82F6","เชียงใหม่่":"#3B82F6","เชียงราย":"#8B5CF6","พะเยา":"#7C3AED","แพร่":"#6D28D9","น่าน":"#5B21B6","ลำปาง":"#4C1D95","ลำพูน":"#2563EB","แม่ฮ่องสอน":"#1D4ED8","ตาก":"#1E40AF","พิษณุโลก":"#0EA5E9","พิจิตร":"#06B6D4","เพชรบูรณ์":"#0891B2","อุตรดิตถ์":"#0284C7","สุโขทัย":"#0369A1","กำแพงเพชร":"#075985","กรุงเทพมหานคร":"#EF4444","นนทบุรี":"#EC4899","สมุทรสาคร":"#D946EF","สมุทรปราการ":"#A855F7","สุพรรณบุรี":"#9333EA","สมุทรสงคราม":"#7E22CE","กาญจนบุรี":"#84CC16","ราชบุรี":"#22C55E","เพชรบุรี":"#16A34A","ประจวบคีรีขันธ์":"#15803D","ชลบุรี":"#F59E0B","ระยอง":"#F97316","ขอนแก่น":"#FBBF24","มหาสารคาม":"#FCD34D","กาฬสินธุ์":"#F59E0B","ร้อยเอ็ด":"#D97706","อุบลราชธานี":"#EA580C","บึงกาฬ":"#DC2626","อุดรธานี":"#B45309","หนองคาย":"#92400E","สกลนคร":"#78350F","นครพนม":"#9D174D","นครราชสีมา":"#B45309","ชัยภูมิ":"#92400E","บุรีรัมย์":"#78350F","สุรินทร์":"#7C2D12","สุราษฎร์ธานี":"#166534","นครศรีธรรมราช":"#14532D","ระนอง":"#134E4A","พังงา":"#0C4A6E","กระบี่":"#075985","ภูเก็ต":"#1E3A8A","พัทลุง":"#115E59","ตรัง":"#164E63","สตูล":"#1E40AF","สงขลา":"#1D4ED8","ปัตตานี":"#2563EB","ยะลา":"#3B82F6","นราธิวาส":"#60A5FA","ภาคใต้":"#059669","Malaysia":"#F59E0B","Myanmar":"#EF4444","Cambodia":"#DC2626","Indonesia":"#B91C1C","ลาว":"#4ADE80","ปทุมธานี":"#F472B6","พระนครศรีอยุธยา":"#FB923C","สระบุรี":"#A78BFA","ลพบุรี":"#34D399","นครปฐม":"#60A5FA","ฉะเชิงเทรา":"#F59E0B","ตราด":"#EF4444","นครนายก":"#8B5CF6","ปราจีนบุรี":"#6366F1","ยโสธร":"#F97316","ศรีสะเกษ":"#22C55E","อำนาจเจริญ":"#14B8A6","มุกดาหาร":"#F43F5E","ชัยนาท":"#0EA5E9","นครสวรรค์":"#7C3AED","สิงห์บุรี":"#F59E0B","อ่างทอง":"#EC4899","หนองบัวลำภู":"#84CC16","ชุมพร":"#06B6D4"};
+function zc(z){return ZC[z]||"#6366F1";}
+function hx(c,a){var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return"rgba("+r+","+g+","+b+","+a+")";}
+function goPage(p){
+  document.getElementById("pSearch").className="page"+(p==="search"?" on":"");
+  document.getElementById("pSettings").className="page"+(p==="settings"?" on":"");
+  document.getElementById("nb1").className="nbtn"+(p==="search"?" on":"");
+  document.getElementById("nb2").className="nbtn"+(p==="settings"?" on":"");
+  document.getElementById("sboxWrap").style.display=p==="search"?"flex":"none";
+  if(p==="settings")renderSettings();
+}
+function handleSettings(){if(isAdmin){goPage("settings");}else{showLogin();}}
+function showLogin(){
+  document.getElementById("lpass").value="";
+  document.getElementById("lerr").textContent="";
+  document.getElementById("loginOvl").className="lovl on";
+  setTimeout(function(){document.getElementById("lpass").focus();},250);
+}
+function closeLogin(){document.getElementById("loginOvl").className="lovl";}
+function doLogin(){
+  if(document.getElementById("lpass").value===PASS){
+    isAdmin=true;closeLogin();goPage("settings");showToast("✅ เข้าสู่ระบบสำเร็จ");
+  }else{
+    document.getElementById("lerr").textContent="❌ รหัสผ่านไม่ถูกต้อง";
+    document.getElementById("lpass").value="";document.getElementById("lpass").focus();
+  }
+}
+function doLogout(){isAdmin=false;goPage("search");showToast("ออกจากระบบแล้ว");}
+function showToast(m,err){
+  var t=document.getElementById("toast");t.textContent=m;
+  t.className="toast"+(err?" err":"")+" on";
+  clearTimeout(toTmr);toTmr=setTimeout(function(){t.className="toast"+(err?" err":"");},2500);
+}
+function render(){
+  var c=document.getElementById("content");
+  document.getElementById("hcount").textContent=db.length+" แห่ง";
+  if(!srchQ){c.innerHTML="<div class='empty'><div class='ei'>🔎</div>พิมพ์ชื่อเพื่อค้นหา</div>";return;}
+  var q=srchQ.toLowerCase();
+  var f=db.filter(function(h){return h.name.toLowerCase().indexOf(q)>=0||h.zone.toLowerCase().indexOf(q)>=0||h.cn.toLowerCase().indexOf(q)>=0||h.an.toLowerCase().indexOf(q)>=0;});
+  if(!f.length){c.innerHTML="<div class='empty'><div class='ei'>😔</div>ไม่พบข้อมูล</div>";return;}
+  var html="<div class='rcount'>พบ "+f.length+" รายการ</div>";
+  f.forEach(function(h){
+    var op=selName===h.name;
+    var col=zc(h.zone);
+    var det="";
+    if(op){
+      det="<div class='detail'><div class='dv'></div>"
+        +"<div class='cbox ci'><div class='clbl'><div class='cdot'></div><span class='ctag'>CIT</span></div>"
+        +"<div class='cnam'>👤 "+h.cn+"</div><div class='cbtns'>"
+        +(h.ct?"<a class='tbtn' href='tel:"+h.ct+"'>📞 "+h.ct+"</a>":"")
+        +(h.cl?"<div class='lbadge'>💬 "+h.cl+"</div>":"")
+        +"</div></div>"
+        +"<div class='cbox at'><div class='clbl'><div class='cdot'></div><span class='ctag'>ATS</span></div>"
+        +"<div class='cnam'>👤 "+h.an+"</div><div class='cbtns'>"
+        +(h.at?"<a class='tbtn' href='tel:"+h.at+"'>📞 "+h.at+"</a>":"")
+        +(h.al?"<div class='lbadge'>💬 "+h.al+"</div>":"")
+        +"</div></div></div>";
+    }
+    html+="<div class='card"+(op?" op":"")+"' style='--zc6:"+hx(col,.38)+";--zc2:"+hx(col,.13)+";--zc1:"+hx(col,.07)+"' onclick='tog("+JSON.stringify(h.name)+")'>"
+      +"<div class='ctop'><div class='cname'>"+h.name+"</div><div class='carr'>"+(op?"⌃":"⌄")+"</div></div>"+det+"</div>";
+  });
+  c.innerHTML=html;
+}
+function tog(n){selName=selName===n?null:n;render();}
+function clrSearch(){srchQ="";document.getElementById("sinput").value="";document.getElementById("clrbtn").style.display="none";selName=null;render();}
+document.getElementById("sinput").addEventListener("input",function(e){
+  srchQ=e.target.value;selName=null;
+  document.getElementById("clrbtn").style.display=srchQ?"block":"none";
+  render();
+});
+function renderSettings(){
+  var q=(document.getElementById("ssInput").value||"").toLowerCase();
+  var list=document.getElementById("slist");
+  document.getElementById("scnt").textContent=db.length;
+  var f=db.map(function(h,i){h._i=i;return h;}).filter(function(h){return !q||h.name.toLowerCase().indexOf(q)>=0||h.zone.toLowerCase().indexOf(q)>=0;});
+  if(!f.length){list.innerHTML="<div class='sempty'>ไม่พบรายการ</div>";return;}
+  list.innerHTML=f.map(function(h){
+    return "<div class='sc'><div class='sci'><div class='scn'>"+h.name+"</div><div class='scs'>"+h.zone+" · CIT: "+h.cn+" · ATS: "+h.an+"</div></div>"
+      +"<div class='scb'><button class='ebtn' onclick='openForm("+h._i+")'>✏️</button><button class='dbtn' onclick='confDel("+h._i+")'>🗑️</button></div></div>";
+  }).join("");
+}
+function openForm(idx){
+  document.getElementById("fidx").value=idx!==null?idx:"";
+  var h=idx!==null?db[idx]:null;
+  document.getElementById("ftitle").textContent=h?"แก้ไขรายการ":"เพิ่มรายการใหม่";
+  document.getElementById("fn").value=h?h.name:"";
+  document.getElementById("fz").value=h?h.zone:"";
+  document.getElementById("fcn").value=h?h.cn:"";
+  document.getElementById("fct").value=h?h.ct:"";
+  document.getElementById("fcl").value=h?h.cl:"";
+  document.getElementById("fan").value=h?h.an:"";
+  document.getElementById("fat").value=h?h.at:"";
+  document.getElementById("fal").value=h?h.al:"";
+  document.getElementById("formOvl").className="overlay on";
+  setTimeout(function(){document.getElementById("fn").focus();},200);
+}
+function closeForm(){document.getElementById("formOvl").className="overlay";}
+function saveForm(){
+  var nm=document.getElementById("fn").value.trim();
+  if(!nm){showToast("❌ กรุณาใส่ชื่อ",true);return;}
+  var rec={name:nm,zone:document.getElementById("fz").value.trim(),cn:document.getElementById("fcn").value.trim(),ct:document.getElementById("fct").value.trim(),cl:document.getElementById("fcl").value.trim(),an:document.getElementById("fan").value.trim(),at:document.getElementById("fat").value.trim(),al:document.getElementById("fal").value.trim()};
+  var is=document.getElementById("fidx").value;
+  if(is!==""){db[parseInt(is)]=rec;showToast("✅ แก้ไขสำเร็จ");}
+  else{db.push(rec);showToast("✅ เพิ่มรายการสำเร็จ");}
+  saveDb();closeForm();renderSettings();
+  document.getElementById("hcount").textContent=db.length+" แห่ง";
+}
+function confDel(idx){delIdx=idx;document.getElementById("cname").textContent=db[idx].name;document.getElementById("confOvl").className="covl on";}
+function closeConf(){document.getElementById("confOvl").className="covl";delIdx=null;}
+function doDel(){if(delIdx===null)return;db.splice(delIdx,1);saveDb();closeConf();renderSettings();document.getElementById("hcount").textContent=db.length+" แห่ง";showToast("🗑️ ลบแล้ว");}
+loadDb();render();
+</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(e){console.log("SW error:",e);});
+  });
+}
+</script>
+</body>
+</html>
